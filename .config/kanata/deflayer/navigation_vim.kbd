@@ -8,9 +8,9 @@
 
 (deflayer navigation
   @pad XX   XX   XX   XX   lrld XX   XX   XX   XX   XX
-  XX   @run C-S-e XX  XX        home A-a  A-l  end  XX
-  lalt @wm  @ms  lsft XX        b    down up   t    XX
-  XX   XX   XX   XX   XX    _   lft  pgdn pgup rght XX
+  _    @run C-S-e _   _         home A-a  A-l  end  _ 
+  lalt @wm  @ms  lsft _         lft  down up   rght _ 
+  _    _    _    _    _     _   _    pgdn pgup _    _ 
   _  _      @std            _             C-S-ret   _)
 
 
@@ -31,10 +31,10 @@
 
 (deflayer mousenav
   _    _    _    _    _     _   _    _    _    _    _
-  XX   XX   M-r  M-r  XX        XX   pgdn pgup XX   XX
+  XX   XX   M-r  M-r  XX        @cls pgdn pgup XX   XX
   XX   lsft lsft lsft XX        bck  A-y  A-k  fwd  XX
   XX   XX   XX   XX   XX    _   @mwl @mwd @mwu @mwr XX
-  @std @std   @std             @std           @std  _)
+  @std @std   @std         @std           @std  _)
 
 ;; function keys
 (deflayer funpad
