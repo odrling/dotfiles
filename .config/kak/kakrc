@@ -1,4 +1,4 @@
-colorscheme reeder
+colorscheme everforest-light-hard
 
 add-highlighter global/ number-lines -hlcursor -relative -min-digits 3
 add-highlighter global/ show-matching

@@ -106,3 +106,6 @@
 [submodule ".config/nvim/start/vim-gnupg"]
 	path = .config/nvim/start/vim-gnupg
 	url = https://github.com/jamessan/vim-gnupg.git
+[submodule ".config/kak/modules/everforest.kak"]
+	path = .config/kak/modules/everforest.kak
+	url = https://codeberg.org/jdugan6240/everforest.kak.git
