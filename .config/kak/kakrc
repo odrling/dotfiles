@@ -126,5 +126,10 @@ try %{
             root_globs = ["pyproject.toml", "setup.py", "poetry.lock", "pyrightconfig.json", ".git", ".hg"]
             args = ["--stdio"]
         }
+
     }
+
+    hook global -group semantic-tokens BufReload .* %{ lsp-semantic-tokens }
+    hook global -group semantic-tokens NormalIdle .* %{ lsp-semantic-tokens }
+    hook global -group semantic-tokens InsertIdle .* %{ lsp-semantic-tokens }
 }
