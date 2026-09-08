@@ -15,6 +15,8 @@ if status is-interactive
         printf \e\]7\;file://%s%s\e\\ $hostname (string escape --style=url $PWD)
     end
 
+    command -v fzf 2>&1 > /dev/null && fzf --fish | source
+
     update_cwd_osc # Run once since we might have inherited PWD from a parent shell
 
     # fish overrides it at some point when used as a login shell (?)
