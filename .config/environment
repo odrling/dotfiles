@@ -24,8 +24,7 @@ export _JAVA_AWT_WM_NONREPARENTING=1
 # don’t download another go toolchain
 export GOTOOLCHAIN=local
 
-[ -e "${XDG_CACHE_DIR}" ] && GOPATH=${XDG_CACHE_DIR}/go || GOPATH=~/.cache/go
-export GOPATH
+[ -e "${XDG_CACHE_DIR}" ] && export GOPATH=${XDG_CACHE_DIR}/go || export GOPATH=~/.cache/go
 
 export PNPM_HOME="/home/odrling/.local/share/pnpm"
 export PATH="$HOME/.local/bin:$HOME/.local/odrbin:$PNPM_HOME:$PATH:$HOME/.luarocks/bin:${GOPATH}/bin"
@@ -53,7 +52,8 @@ ulimit -c unlimited
 
 export MANPATH="${HOME}/.local/share/man:${MANPATH}"
 
-ODRCDPATH=".:$HOME/git"
+# export is required for fish shell
+export ODRCDPATH=".:$HOME/git"
 
 export TORSOCKS_CONF_FILE="${XDG_CONFIG_HOME}/torsocks.conf"
 
