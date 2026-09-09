@@ -22,6 +22,7 @@ binds {
     Mod+B hotkey-overlay-title=null { spawn "browser"; }
     Mod+Shift+B hotkey-overlay-title=null { spawn "browser2"; }
     Mod+Y {spawn "passmenu"; }
+    Mod+O { spawn "korganizer"; }
 
     // Use spawn-sh to run a shell command. Do this if you need pipes, multiple commands, etc.
     // Note: the entire command goes as a single argument. It's passed verbatim to `sh -c`.
