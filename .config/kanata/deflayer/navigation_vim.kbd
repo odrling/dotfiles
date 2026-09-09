@@ -8,8 +8,8 @@
 
 (deflayer navigation
   @pad XX   XX   XX   XX   lrld XX   XX   XX   XX   XX
-  _    @run C-S-e _   _         home A-a  A-l  end  _ 
-  lalt @wm  @ms  lsft _         lft  down up   rght _ 
+  _    @ms  C-S-e _   _         home A-a  A-l  end  _ 
+  @kak @wm  @kak  lsft _         lft  down up   rght _ 
   _    _    _    _    _     _   _    pgdn pgup _    _ 
   _  _      @std            _             C-S-ret   _)
 
@@ -44,6 +44,14 @@
   f9   f10  f11  f12  XX   XX   XX   XX   XX   XX   XX
   _  _      @std           _              @std      _)
 
+;; function keys
+(deflayer kak
+  XX   XX   XX   XX   XX   XX   XX   XX   XX   XX   XX
+  _    _    _    _    XX        XX   C-s  XX   XX   XX
+  _    _    _    _    C-s       C-e  C-y  C-/  C-l  _
+  _    _    _    _    XX   XX   XX   XX   XX   XX   XX
+  _  _      @std           _              @std      _)
+
 
 (defalias
   std (layer-switch base)
@@ -51,6 +59,7 @@
   fun (layer-switch funpad)
   wm  (layer-while-held wm)
   ms  (layer-while-held mousenav)
+  kak (layer-while-held kak)
 
   ;; Mouse wheel emulation
   mwu (mwheel-up    50 120)
