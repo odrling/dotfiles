@@ -390,3 +390,6 @@ Cache
 
 # kakoune
 !/.config/kak
+
+# screen
+!/.screenrc
