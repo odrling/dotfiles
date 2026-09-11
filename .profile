@@ -11,7 +11,7 @@ command -v sd-tmpfiles > /dev/null && sd-tmpfiles --user --create
 if [ -t 0 ]; then
     if [ -n "$SSH_CONNECTION" ]; then
         export PINENTRY_USER_DATA="USE_CURSES=1"
-    else
+    elif [ -z "GRAPHICAL_TTY" ]; then
         GRAPHICAL_TTY=0
     fi
 
