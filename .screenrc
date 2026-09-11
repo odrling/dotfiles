@@ -1,2 +1,3 @@
 caption always "%w"
 truecolor on
+term screen-256color
