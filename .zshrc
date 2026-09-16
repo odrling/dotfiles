@@ -8,12 +8,7 @@ stty -ixon # Disable ctrl-s and ctrl-q.
 
 # load modules
 source ~/.zsh/zsh-completions/zsh-completions.plugin.zsh
-# source zvm immediately
-ZVM_INIT_MODE=sourcing
-[ -z "$NVIM" ] && source ~/.zsh/zsh-vi-mode/zsh-vi-mode.plugin.zsh
-
 source ~/.zsh/fzy.zsh
-
 source ~/.zsh/envs.zsh
 
 # osc-7 support for foot
