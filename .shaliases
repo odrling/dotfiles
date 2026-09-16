@@ -29,4 +29,5 @@ alias qi="qwhich -pvI"
 alias qw="qwhich -t"
 alias vi="$EDITOR"
 alias cpref="cp -r --reflink --update"
+alias a="screen -RR"
 [ -x /usr/bin/gel ] && alias gel='/usr/bin/gel'
