@@ -8,9 +8,9 @@
 
 (deflayer navigation
   @pad XX   XX   XX   XX   lrld XX   XX   XX   XX   XX
-  _    @ms  C-S-e _   _         home A-a  A-l  end  _ 
-  @kak @wm  @kak  lsft _         lft  down up   rght _ 
-  _    _    _    _    _     _   _    pgdn pgup _    _ 
+  _    @ms  C-S-e _   _         home A-a  A-l  end  _
+  @kak @wm  @kak  lsft _        lft  down up   rght _
+  _    _    _    _    _     _   _    pgdn pgup _    _
   _  _      @std            _             C-S-ret   _)
 
 
