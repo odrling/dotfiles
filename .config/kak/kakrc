@@ -45,8 +45,27 @@ map global pickers o ':pickers-file-cbd<ret>' -docstring "Open fuzzy file picker
 map global pickers g ':pickers-grep<ret>' -docstring "Open grep picker in git root"
 map global pickers <a-g> ':pickers-grep-cbd<ret>' -docstring "Open grep picker in buffer's directory"
 
+declare-user-mode mirror
+
+# insert/delete
+map global mirror ( 'a)<esc>i(<esc>H<a-;>'          -docstring '(surround)'
+map global mirror { 'a}<esc>i{<esc>H<a-;>'          -docstring '{surround}'
+map global mirror [ 'a]<esc>i[<esc>H<a-;>'          -docstring '[surround]'
+map global mirror < 'a<gt><esc>i<lt><esc>H<a-;>'    -docstring '<surround>'
+map global mirror « 'a»<esc>i«<esc>H<a-;>'          -docstring '«surround»'
+map global mirror ) 'a )<esc>i( <esc>2H<a-;>'       -docstring '( surround )'
+map global mirror } 'a }<esc>i{ <esc>2H<a-;>'       -docstring '{ surround }'
+map global mirror ] 'a ]<esc>i[ <esc>2H<a-;>'       -docstring '[ surround ]'
+map global mirror > 'a <gt><esc>i<lt> <esc>2H<a-;>' -docstring '< surround >'
+map global mirror » 'a »<esc>i« <esc>2H<a-;>'       -docstring '« surround »'
+map global mirror '"' 'a"<esc>i"<esc>H<a-;>'        -docstring '"surround"'
+map global mirror "'" "a'<esc>i'<esc>H<a-;>"        -docstring "'surround'"
+map global mirror '`' 'a`<esc>i`<esc>H<a-;>'        -docstring '`surround`'
+map global mirror d 'Z<a-S><a-d>z<a-:>H'            -docstring 'delete'
+
 map global user <space> ':pickers-file<ret>' -docstring 'Search file'
-map global user s ':pickers-grep<ret>' -docstring 'Grep'
+map global user g ':pickers-grep<ret>' -docstring 'Grep'
+map global user s ':enter-user-mode mirror<ret>' -docstring 'Surround'
 
 hook global WinCreate \*pickers-grep\* %{
   map window normal <ret> ':pickers-grep-open<ret>'
