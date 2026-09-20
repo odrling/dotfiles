@@ -11,7 +11,7 @@
   _    @ms  C-S-e _   _         home A-a  A-l  end  _
   @kak @wm  @kak  lsft _        lft  down up   rght _
   _    _    _    _    _     _   _    pgdn pgup _    _
-  _  _      @std            _             C-S-ret   _)
+  _ _  _      @std            _             C-S-ret   _)
 
 
 ;; NumPad
@@ -20,21 +20,21 @@
   XX   home up   end  pgup      @/   @7   @8   @9   @+
   XX   lft  down rght pgdn      @-   @4   @5   @6   @*
   XX   XX   XX   XX   XX    _   @,   @1   @2   @3   @.
-  @std  _   @std           @nbs           @0        _)
+  _ @std  _   @std           @nbs           @0        _)
 
 (deflayer wm
   M-1  M-2  M-3  M-4  M-5   _   M-6   M-7    M-8    M-9    M-0
   M-q  M-w  M-e  M-r  M-t       M-y   M-u    M-i    M-o    M-p
   M-q  lsft lsft lsft M-g       M-lft M-down M-up   M-rght @run
   M-z  M-x  M-c  M-v  M-b   _   M-n   M-r    M-g    M-,    M-.
-  @std @std   @std             @std           @std        M-ret)
+  _ @std @std   @std             @std           @std        M-ret)
 
 (deflayer mousenav
   _    _    _    _    _     _   _    _    _    _    _
   XX   XX   M-r  M-r  XX        @cls pgdn pgup XX   XX
   XX   lsft lsft lsft XX        bck  A-y  A-k  fwd  XX
   XX   XX   XX   XX   XX    _   @mwl @mwd @mwu @mwr XX
-  @std @std   @std         @std           @std  _)
+  _ @std @std   @std         @std           @std  _)
 
 ;; function keys
 (deflayer funpad
@@ -42,7 +42,7 @@
   f1   f2   f3   f4   XX        XX   XX   XX   XX   XX
   f5   f6   f7   f8   XX        XX   lalt lctl lmet _
   f9   f10  f11  f12  XX   XX   XX   XX   XX   XX   XX
-  _  _      @std           _              @std      _)
+  _ _  _      @std           _              @std      _)
 
 ;; function keys
 (deflayer kak
@@ -50,7 +50,7 @@
   _    _    _    _    XX        XX   C-s  XX   XX   XX
   _    _    _    _    C-s       C-e  C-y  C-/  C-l  _
   _    _    _    _    XX   XX   XX   XX   XX   XX   XX
-  _  _      @std           _              @std      _)
+  _ _  _      @std           _              @std      _)
 
 
 (defalias
