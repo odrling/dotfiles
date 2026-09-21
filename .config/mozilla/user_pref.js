@@ -69,4 +69,4 @@ user_pref("dom.serviceWorkers.privateBrowsing.enabled", false);
 user_pref("browser.startup.homepage", "chrome://browser/content/blanktab.html");
 
 // enable animation-timeline API
-user_pref("layout.css.scroll-driven-animations.enabled", true)
+user_pref("layout.css.scroll-driven-animations.enabled", true);
