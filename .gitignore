@@ -393,3 +393,6 @@ Cache
 
 # screen
 !/.screenrc
+
+# sequoia
+!/.config/sequoia
