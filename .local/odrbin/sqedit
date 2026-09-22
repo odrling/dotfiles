@@ -1,0 +1,11 @@
+#!/bin/sh
+set -e
+
+filepath="$1"
+tmp="$(mktemp)"
+sq decrypt --overwrite --output "${tmp}" "${filepath}"
+
+${EDITOR} "${tmp}"
+
+sq encrypt --overwrite --for-self --signer-self --output "${filepath}" "${tmp}"
+shred -u "${tmp}"
