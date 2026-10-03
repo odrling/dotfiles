@@ -57,6 +57,7 @@
 	blc = clone --filter blob:none
 	ff = merge --ff-only
 	authors = shortlog -sne
+	amend = commit --amend
 [rerere]
 	enabled = true
 [commit]
