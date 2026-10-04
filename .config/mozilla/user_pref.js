@@ -43,8 +43,8 @@ user_pref("privacy.resistFingerprinting.letterboxing", false);
 
 // PREF: disable JIT optimization
 // This removes most of the attack surface while keeping JIT compilation.
-user_pref("javascript.options.ion", false);
-user_pref("javascript.options.wasm_optimizingjit", false);
+// user_pref("javascript.options.ion", false);
+// user_pref("javascript.options.wasm_optimizingjit", false);
 
 // PREF: delete all browsing data on shutdown
 user_pref("privacy.sanitize.sanitizeOnShutdown", true);
