@@ -16,7 +16,7 @@ local function reset_manual()
     manual = false
 
     nightlight_state = (
-        settings.on_focus and mp.get_property("focused") and
+        settings.on_focus and mp.get_property("focused") or
         settings.on_vo_configuration and mp.get_property("vo-configured")
     )
     update_wlsunset()
