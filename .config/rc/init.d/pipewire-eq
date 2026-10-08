@@ -1,0 +1,16 @@
+#!/sbin/openrc-run
+. "${XDG_CONFIG_HOME}/rc/log.sh"
+
+CONFIG_NAME="${RC_SVCNAME#*.}"
+CONFIG_FILE="${XDG_CONFIG_HOME}/pipewire/eq/${CONFIG_NAME}.conf"
+
+depend() {
+    need pipewire
+}
+
+name="pipewire-parametric-eq-${CONFIG_NAME}"
+description="pipewire parametric eq"
+
+command="pipewire"
+command_args="-c ${CONFIG_FILE}"
+supervisor=supervise-daemon
