@@ -2,12 +2,12 @@ context.modules = [
     # only needed when not starting with pipewire -c filter-chain.conf
     # # The native communication protocol.
     # { name = libpipewire-module-protocol-native }
-    #
+    
     # # Allows creating nodes that run in the context of the
     # # client. Is used by all clients that want to provide
     # # data to PipeWire.
     # { name = libpipewire-module-client-node }
-    #
+    
     # # Makes a factory for wrapping nodes in an adapter with a
     # # converter and resampler.
     # { name = libpipewire-module-adapter }
@@ -19,23 +19,6 @@ context.modules = [
             media.name = "Microphone filter chain (Mono)"
             filter.graph = {
                 nodes = [
-                    {
-                        type = builtin
-                        label = "null"
-                        name = "null"
-                    }
-                    {
-                        type = lv2
-                        plugin = "https://github.com/lucianodato/noise-repellent#new"
-                        name = noise-repellent
-                        control = {
-                            adaptive_noise = 1
-                            # 0 = "SPP-MMSE (Speech)"
-                            # 1 = "Brandt (Music)"
-                            # 2 = "Min. Statistics (General)"
-                            #adaptive_method = 2
-                        }
-                    }
                     {
                         type = lv2
                         plugin = "http://lsp-plug.in/plugins/lv2/gate_mono"
@@ -62,41 +45,38 @@ context.modules = [
                     }
                     {
                         type = builtin
-                        label = copy
-                        name = mono_out
+                        label = "null"
+                        name = "null"
                     }
                     {
                         type = builtin
-                        label = copy
-                        name = mono_out_L
+                        label = "copy"
+                        name = "copyL"
                     }
                     {
                         type = builtin
-                        label = copy
-                        name = mono_out_R
+                        label = "copy"
+                        name = "copyR"
                     }
                 ]
-                inputs = [ "noise-repellent:input" "null:In" ]
-                outputs = [ "mono_out_L:Out" "mono_out_R:Out" ]
+                inputs = [ "gate:in" "null:In" ]
+                outputs = [ "copyL:Out" "copyR:Out" ]
                 links = [
-                    { output = "noise-repellent:output" input = "gate:in" }
                     { output = "gate:out" input = "compressor:in" }
-                    { output = "compressor:out" input = "mono_out:In" }
-                    { output = "mono_out:Out" input = "mono_out_L:In" }
-                    { output = "mono_out:Out" input = "mono_out_R:In" }
+                    { output = "compressor:out" input = "copyL:In" }
+                    { output = "compressor:out" input = "copyR:In" }
                 ]
             }
             audio_channels = 2
             capture.props = {
-                node.name = "effect_input.microphones"
+                audio.position = [ FL FR ]
                 node.passive = true
             }
             playback.props = {
-                node.name = "effect_output.microphones"
-                node.passive = true
-                media.class = Audio/Source
-                audio.channels = 2
                 audio.position = [ FL FR ]
+                filter.smart = true
+                filter.smart.name = "filter.microphones"
+                media.class = "Audio/Source"
             }
         }
     }

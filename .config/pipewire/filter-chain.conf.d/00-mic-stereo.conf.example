@@ -46,6 +46,8 @@ context.modules = [
                 node.name = "effect_output.microphones"
                 node.passive = true
                 media.class = Audio/Source
+                filter.smart = true
+                filter.smart.name = "filter.microphones"
                 audio.channels = 2
                 audio.position = [ FL FR ]
             }
