@@ -30,6 +30,12 @@ include "%L"
 <Multi_key> <O> <9>: "➈"
 <Multi_key> <O> <0>: "➉"
 
+# Arrows
+<Multi_key> <Left>: "←"
+<Multi_key> <Right>: "→"
+<Multi_key> <Up>: "↑"
+<Multi_key> <Down>: "↓"
+
 # c cedilla
 <Multi_key> <c> <c>: "ç"
 <Multi_key> <C> <C>: "Ç"
