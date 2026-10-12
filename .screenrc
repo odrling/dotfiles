@@ -2,3 +2,5 @@ caption always "%w"
 truecolor on
 term screen-256color
 altscreen on
+defmousetrack on
+defscrollback 5000
