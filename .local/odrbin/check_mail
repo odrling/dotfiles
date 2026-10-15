@@ -1,0 +1,8 @@
+#!/bin/sh -x
+if [ -z "${@}" ]; then
+    mbsync -a
+else
+    mbsync "${@}"
+fi
+
+notmuch new
