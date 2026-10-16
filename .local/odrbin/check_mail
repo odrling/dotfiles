@@ -1,8 +1,126 @@
-#!/bin/sh -x
-if [ -z "${@}" ]; then
-    mbsync -a
-else
-    mbsync "${@}"
-fi
+#!/usr/bin/env python3
+# check_mail - update my mailboxes
+#
+# This script assumes that mbsync _channels_ and aerc _accounts_ share the
+# same name and notmuch has a single profile indexing all the mailboxes at once.
+# It is a bit more responsive than a simple mbsync -a && notmuch since it
+# updates the notmuch index as soon as the mbsync command for a single mailbox
+# completes.
+#
+#
+# This is free and unencumbered software released into the public domain.
+#
+# Anyone is free to copy, modify, publish, use, compile, sell, or
+# distribute this software, either in source code form or as a compiled
+# binary, for any purpose, commercial or non-commercial, and by any
+# means.
+#
+# In jurisdictions that recognize copyright laws, the author or authors
+# of this software dedicate any and all copyright interest in the
+# software to the public domain. We make this dedication for the benefit
+# of the public at large and to the detriment of our heirs and
+# successors. We intend this dedication to be an overt act of
+# relinquishment in perpetuity of all present and future rights to this
+# software under copyright law.
+#
+# THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+# EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+# MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+# IN NO EVENT SHALL THE AUTHORS BE LIABLE FOR ANY CLAIM, DAMAGES OR
+# OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
+# ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
+# OTHER DEALINGS IN THE SOFTWARE.
+#
+# For more information, please refer to <https://unlicense.org>
+#
+import argparse
+import asyncio
+import os
+import pathlib
+from asyncio.subprocess import DEVNULL
+from dataclasses import dataclass
 
-notmuch new
+import iniconfig
+
+MBSYNC = "mbsync"
+NOTMUCH = "notmuch"
+
+
+def get_aerc_accounts_conf():
+    xdg_config_dir = os.environ.get("XDG_CONFIG_HOME")
+    if xdg_config_dir is None:
+        config_dir = pathlib.Path(os.environ["HOME"]) / ".config"
+    else:
+        config_dir = pathlib.Path(xdg_config_dir)
+
+    return config_dir / "aerc" / "accounts.conf"
+
+
+def get_accounts():
+    accounts_conf = get_aerc_accounts_conf()
+    conf = iniconfig.IniConfig(accounts_conf)
+    return [s.name for s in conf]
+
+
+async def run_mbsync(*args: str):
+    p = await asyncio.subprocess.create_subprocess_exec(
+        MBSYNC,
+        *args,
+        stdout=DEVNULL,
+    )
+    _ = await p.wait()
+
+
+async def update_notmuch(lock: asyncio.Lock | None = None):
+    coro = asyncio.subprocess.create_subprocess_exec(
+        NOTMUCH,
+        "new",
+        stdout=DEVNULL,
+    )
+
+    if lock is None:
+        p = await coro
+        _ = await p.wait()
+    else:
+        async with lock:
+            p = await coro
+            _ = await p.wait()
+
+
+async def update_mailbox(mailbox: str, lock: asyncio.Lock | None = None):
+    print("* Fetching new mails for", mailbox)
+    await run_mbsync(mailbox)
+    print("* Processing new mails for", mailbox)
+    await update_notmuch(lock)
+    print("* Done processing new mails for", mailbox)
+
+
+async def update_all_mailboxes():
+    accounts = get_accounts()
+
+    lock = asyncio.Lock()
+    async with asyncio.TaskGroup() as tg:
+        for acc in accounts:
+            _ = tg.create_task(update_mailbox(acc, lock=lock))
+
+
+@dataclass
+class Args:
+    mailbox: str = ""
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    _ = parser.add_argument("mailbox", nargs="?", default="")
+
+    args = Args()
+    _ = parser.parse_args(namespace=args)
+
+    if args.mailbox:
+        asyncio.run(update_mailbox(args.mailbox))
+    else:
+        asyncio.run(update_all_mailboxes())
+
+
+if __name__ == "__main__":
+    main()
