@@ -87,6 +87,11 @@ async def update_notmuch(lock: asyncio.Lock | None = None):
             _ = await p.wait()
 
 
+async def unlock_rbw():
+    p = await asyncio.subprocess.create_subprocess_exec("rbw", "unlock")
+    _ = await p.wait()
+
+
 async def update_mailbox(mailbox: str, lock: asyncio.Lock | None = None):
     print("* Fetching new mails for", mailbox)
     await run_mbsync(mailbox)
@@ -97,6 +102,7 @@ async def update_mailbox(mailbox: str, lock: asyncio.Lock | None = None):
 
 async def update_all_mailboxes():
     accounts = get_accounts()
+    await unlock_rbw()
 
     lock = asyncio.Lock()
     async with asyncio.TaskGroup() as tg:
