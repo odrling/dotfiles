@@ -37,6 +37,7 @@ export GPG_TTY=$(tty)
 
 export UV_PYTHON_PREFERENCE=system
 export UV_PYTHON_DOWNLOADS=never
+export UV_SYSTEM_CERTS=true
 
 export FREETYPE_PROPERTIES="cff:no-stem-darkening=0"
 
