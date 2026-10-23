@@ -10,7 +10,7 @@
   @pad XX   XX   XX   XX   lrld XX   XX   XX   XX   XX
   @mwl @mwd @mwu @mwr _         home A-a  A-l  end  _
   @kak @wm  @kak lsft _         lft  down up   rght _
-  bck  A-p  A-/  fwd  _    _    _    pgdn pgup _    _
+  bck  A-j  A-k  fwd  _    _    _    pgdn pgup _    _
   _ _  _      @std          _             C-S-ret   _)
 
 
