@@ -2,9 +2,6 @@ local settings = {
     enabled = false,
 }
 
-local opts = require("mp.options")
-opts.read_options(settings, "ass_style_overrides")
-
 local styles_to_override = {}
 local res_y = -1
 
@@ -86,6 +83,10 @@ local function is_ts_line(text)
 end
 
 local function new_line(_)
+    if not settings.enabled then
+        return
+    end
+
     local format_fields = get_format_fields()
     if format_fields == nil then
         return
@@ -109,7 +110,15 @@ end
 local function reset()
     styles_to_override = {}
     res_y = -1
+
+    filename = mp.get_property("filename")
+
+    settings.enabled = (
+        string.match(filename, "HorribleSubs") or
+        string.match(filename, "Erai") or
+        string.match(filename, "SubsPlease")
+    )
 end
 
 mp.observe_property("sub-text/ass-full", "string", new_line)
-mp.observe_property("sid", reset)
+mp.observe_property("file-start", reset)
