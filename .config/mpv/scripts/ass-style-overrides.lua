@@ -33,7 +33,7 @@ end
 
 local function get_res_y(ass_extradata)
     local format_line = string.gmatch(ass_extradata, "PlayResY:%s-([0-9]+)")()
-    if format_line ~= nil then
+    if format_line == nil then
         return -1
     end
     return tonumber(format_line)
@@ -107,18 +107,24 @@ local function new_line(_)
     end
 end
 
-local function reset()
+local function reset(_)
     styles_to_override = {}
     res_y = -1
 
     filename = mp.get_property("filename")
+    if filename == nil then
+        settings.enabled = false
+    else
+        settings.enabled = (
+            string.match(filename, "HorribleSubs") ~= nil or
+            string.match(filename, "Erai") ~= nil or
+            string.match(filename, "SubsPlease") ~= nil
+        )
+    end
 
-    settings.enabled = (
-        string.match(filename, "HorribleSubs") or
-        string.match(filename, "Erai") or
-        string.match(filename, "SubsPlease")
-    )
+    set_overrides()
 end
 
 mp.observe_property("sub-text/ass-full", "string", new_line)
-mp.observe_property("file-start", reset)
+mp.observe_property("filename", "string", reset)
+mp.observe_property("current-tracks/sub", "native", reset)
