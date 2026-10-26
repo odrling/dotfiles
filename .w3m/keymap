@@ -166,10 +166,8 @@ keymap M-M  MOVE_LIST_MENU
 keymap B    BACK
 # Navigate back without deleting current buffer
 keymap <        PREV
-keymap LEFT     PREV
 # Navigate forward without deleting current buffer
 keymap >        NEXT
-keymap RIGHT    NEXT
 # Display current buffer URL
 keymap c    PEEK
 # Pop-up menu with open buffers
