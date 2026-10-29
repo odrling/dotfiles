@@ -35,12 +35,11 @@
 #
 import argparse
 import asyncio
+import configparser
 import os
 import pathlib
 from asyncio.subprocess import DEVNULL
 from dataclasses import dataclass
-
-import iniconfig
 
 MBSYNC = "mbsync"
 NOTMUCH = "notmuch"
@@ -56,10 +55,11 @@ def get_aerc_accounts_conf():
     return config_dir / "aerc" / "accounts.conf"
 
 
-def get_accounts():
+def get_accounts() -> list[str]:
     accounts_conf = get_aerc_accounts_conf()
-    conf = iniconfig.IniConfig(accounts_conf)
-    return [s.name for s in conf]
+    conf = configparser.ConfigParser()
+    _ = conf.read(accounts_conf)
+    return conf.sections()
 
 
 async def run_mbsync(*args: str):
