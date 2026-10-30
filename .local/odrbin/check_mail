@@ -69,6 +69,8 @@ async def run_mbsync(*args: str):
         stdout=DEVNULL,
     )
     _ = await p.wait()
+    if p.returncode != 0:
+        raise RuntimeError(f"mbsync {' '.join(args)} failed with code {p.returncode}")
 
 
 async def update_notmuch(lock: asyncio.Lock | None = None):
@@ -85,6 +87,9 @@ async def update_notmuch(lock: asyncio.Lock | None = None):
         async with lock:
             p = await coro
             _ = await p.wait()
+
+    if p.returncode != 0:
+        raise RuntimeError(f"notmuch new failed with code {p.returncode}")
 
 
 async def unlock_rbw():
