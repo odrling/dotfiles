@@ -58,6 +58,7 @@
 	ff = merge --ff-only
 	authors = shortlog -sne
 	amend = commit --amend
+	fa = fetch --all
 [rerere]
 	enabled = true
 [commit]
