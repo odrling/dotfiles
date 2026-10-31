@@ -122,6 +122,7 @@ odr-load-python-venv() {
         [ "$VENVDIR" = 1 ] && VENVDIR="${PWD}/.venv/python-$(odr-python-minor-version)"
         if [ ! -d "$VENVDIR" ]; then
             ewarn "found git config odr.pythonvenv but no local venv"
+            ewarn "use create-python-venv"
             python -m venv "${VENVDIR}"
         fi
         odr-load-venv "$VENVDIR"
