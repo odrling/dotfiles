@@ -14,7 +14,7 @@ export QT_IM_MODULES="wayland;fcitx;ibus"
 export GTK_THEME=Arc
 
 export LESSCOLORIZER="highlight -O ansi"
-export LESS="-R -z-2 -j4 -F"
+export LESS="-R -z-2 -j4 -F --wordwrap"
 
 command -v delta >/dev/null 2>&1 && export GIT_PAGER=delta
 
