@@ -3,6 +3,7 @@
 dir="${1}"
 timefile="${2}"
 
+mkdir -p "${dir}/local"
 run-parts "${dir}"
 run-parts "${dir}/local"
 touch "${timefile}"
