@@ -17,6 +17,9 @@ case ${TIMEDEF} in
     daily)
         TIMEWAIT=1d
         ;;
+    *)
+        TIMEWAIT=${TIMEDEF}
+        ;;
 esac
 
 name="snooze"
