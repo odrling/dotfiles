@@ -1,2 +1,5 @@
 #!/bin/sh
+[ -d "${HOME}/mail" ] || exit
+
+notmuch new
 rbw unlocked && check_mail
