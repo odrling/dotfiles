@@ -7,10 +7,10 @@
 ;; except for linux-dev, i.e. you cannot live reload and switch keyboard devices.
 
 (deflayer navigation
-  @pad XX   XX   XX   XX   lrld XX   XX   XX   XX   XX
-  @mwl @mwd @mwu @mwr _         home A-a  A-l  end  _
-  @kak @wm  @kak lsft _         lft  down up   rght _
-  bck  A-y  A-/  fwd  _    _    bck  pgdn pgup fwd  _
+  @pad XX     XX   XX   XX   lrld XX   XX   XX   XX   XX
+  @mwl @mwd   @mwu @mwr _         home A-a  A-l  end  _
+  @kak @wm    @kak lsft _         lft  down up   rght _
+  bck  C-S-e  A-/  fwd  _    _    bck  pgdn pgup fwd  _
   _ _  _      @std          _             C-S-ret   _)
 
 
