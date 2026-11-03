@@ -235,11 +235,12 @@ keymap #    PIPE_SHELL
 keymap @    READ_SHELL
 # page info, including the response HTTP header
 keymap M-+  INFO
+keymap H  INFO
 keymap D    DOWNLOAD_LIST
 # Toggle frames
 keymap F    FRAME
 # View the key mappings (with w3m descriptions), including the possible unassigned commands
-keymap H    HELP
+# keymap H    HELP
 keymap M-m  MOUSE_TOGGLE
 keymap ZZ   QUIT
 keymap q    QUIT
