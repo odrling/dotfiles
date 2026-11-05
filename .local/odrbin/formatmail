@@ -1,0 +1,11 @@
+#!/bin/sh
+# format some text/plain emails
+
+case "${AERC_FROM}" in
+    *@nl.france3.fr*)
+        exec sed 's| *\(https://[^ ]*\)\s*\(.*\)|\2\n\1|'
+        ;;
+    *)
+        exec cat
+        ;;
+esac
