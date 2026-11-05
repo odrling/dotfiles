@@ -1,0 +1,2 @@
+#!/bin/sh
+exec sed -z 's/\n\s*\n/\n\n/gm'
