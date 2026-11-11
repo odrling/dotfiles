@@ -2,10 +2,10 @@
 
 case "$1" in
     *.png|*.jpg|*.JPG)
-        mpv --video-unscaled=downscale-big --pause --no-osc --no-fs "$1" &
+        ( mpv --video-unscaled=downscale-big --pause --no-osc --no-fs "$1" || browser "$1" ) &
         ;;
     *.gif|*.webm|*.mkv|*.mp4|*.MP4)
-        mpv --video-unscaled=downscale-big --no-osc --no-fs "$1" &
+        ( mpv --video-unscaled=downscale-big --no-osc --no-fs "$1" || browser "$1" ) &
         ;;
     https://youtu.be/*|https://www.youtube.com/watch*)
         umpv "$1" &
