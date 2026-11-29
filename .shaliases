@@ -30,4 +30,5 @@ alias qw="qwhich -t"
 alias vi="$EDITOR"
 alias cpref="cp -r --reflink --update"
 alias a="screen -d -RR"
+alias cal="khal calendar"
 [ -x /usr/bin/gel ] && alias gel='/usr/bin/gel'
