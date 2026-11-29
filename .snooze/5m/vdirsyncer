@@ -1,0 +1,2 @@
+#!/bin/sh
+rbw unlocked && vdirsyncer sync
