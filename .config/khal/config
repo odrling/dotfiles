@@ -1,0 +1,13 @@
+[calendars]
+
+[[odr]]
+path = ~/.calendars/odr/*
+color = light magenta
+priority = 20
+type = discover
+
+[[family]]
+path = ~/.calendars/family/*
+color = light green
+type = discover
+

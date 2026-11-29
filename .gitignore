@@ -405,3 +405,6 @@ Cache
 
 # vdirsyncer
 !/.config/vdirsyncer
+
+# khal
+!/.config/khal
