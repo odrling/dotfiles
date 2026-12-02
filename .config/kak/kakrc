@@ -155,13 +155,13 @@ try %{
             organizeImports = true
             fixAll = true
 
-            [ty]
-            args = ["server"]
-            root_globs = ["pyproject.toml", "setup.py", "poetry.lock", ".git", ".hg"]
+            # [ty]
+            # args = ["server"]
+            # root_globs = ["pyproject.toml", "setup.py", "poetry.lock", ".git", ".hg"]
 
-            # [basedpyright-langserver]
-            # root_globs = ["pyproject.toml", "setup.py", "poetry.lock", "pyrightconfig.json", ".git", ".hg"]
-            # args = ["--stdio"]
+            [basedpyright-langserver]
+            root_globs = ["pyproject.toml", "setup.py", "poetry.lock", "pyrightconfig.json", ".git", ".hg"]
+            args = ["--stdio"]
         }
 
     }
