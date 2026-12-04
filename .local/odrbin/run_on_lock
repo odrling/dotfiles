@@ -1,4 +1,5 @@
 #!/bin/sh
 swaylock -f
 gpg-connect-agent reloadagent /bye
+secret-tool lock
 pkill rbw-agent
