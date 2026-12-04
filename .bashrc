@@ -116,4 +116,6 @@ command -v jj > /dev/null && source <(COMPLETE=bash jj)
 # completion for aliases
 complete -F _complete_alias "${!BASH_ALIASES[@]}"
 
+[ "${PWD}" = "${HOME}" ] && cat "${XDG_RUNTIME_DIR}/calendar" 2> /dev/null
+
 true  # always succeed
