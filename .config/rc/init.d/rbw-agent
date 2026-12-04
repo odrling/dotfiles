@@ -1,0 +1,9 @@
+#!/sbin/openrc-run
+. "${XDG_CONFIG_HOME}/rc/log.sh"
+
+name="rbw-agent"
+description="rbw agent"
+
+command="rbw-agent"
+command_args="--service"
+supervisor=supervise-daemon
