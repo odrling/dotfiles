@@ -11,3 +11,15 @@ path = ~/.calendars/family/*
 color = light green
 type = discover
 
+[default]
+default_event_alarm = 30m
+highlight_event_days = True
+
+[locale]
+dateformat = %Y-%m-%d
+longdateformat = %Y-%m-%d
+timeformat = %H:%M
+datetimeformat = %Y-%m-%d %H:%M
+
+[view]
+theme = light
