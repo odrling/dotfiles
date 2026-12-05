@@ -106,9 +106,3 @@
 [submodule ".config/kak/modules/everforest.kak"]
 	path = .config/kak/modules/everforest.kak
 	url = https://codeberg.org/jdugan6240/everforest.kak.git
-[submodule ".config/kak/modules/luar"]
-	path = .config/kak/modules/luar
-	url = https://github.com/gustavo-hms/luar.git
-[submodule ".config/kak/modules/peneira"]
-	path = .config/kak/modules/peneira
-	url = https://github.com/gustavo-hms/peneira.git

@@ -34,32 +34,16 @@ hook global ModeChange .*:insert:.* %{ try %{
     unset-face window PrimaryCursorEol
 } }
 
-require-module luar
-require-module peneira
-
-define-command peneira-grep -params 1 %{
-    peneira -no-rank 'line: ' "rg --hidden --glob='!.git' --column %arg{1}" %{
-        lua %arg{1} %{
-            local file, line, column = arg[1]:match("([^:]+):(%d+):(%d+):")
-            kak.edit(file, line, column)
-        }
-    }
-}
-
-
-define-command peneira-buffers %{
-    peneira 'buffers: ' %{ printf '%s\n' $kak_quoted_buflist } %{
-        buffer %arg{1}
-    }
-}
-
-
 # pickers
 declare-user-mode pickers
 map global user p ':enter-user-mode pickers<ret>' -docstring 'pickers mode'
-map global pickers b ':peneira-buffers<ret>' -docstring 'Open fuzzy buffer picker'
-map global pickers f ':peneira-files<ret>' -docstring 'Open fuzzy file picker in git root or current working directory'
-map global pickers g ':peneira-grep<ret>' -docstring "Open grep picker in git root"
+map global pickers b ':pickers-buffer<ret>' -docstring 'Open fuzzy buffer picker'
+map global pickers i ':pickers-buffer-info<ret>' -docstring 'Show currently open buffers'
+map global pickers a ':pickers-buffer-alternate<ret>' -docstring 'Switch to previously opened buffer'
+map global pickers f ':pickers-file<ret>' -docstring 'Open fuzzy file picker in git root or current working directory'
+map global pickers o ':pickers-file-cbd<ret>' -docstring "Open fuzzy file picker in current buffer's directory"
+map global pickers g ':pickers-grep<ret>' -docstring "Open grep picker in git root"
+map global pickers <a-g> ':pickers-grep-cbd<ret>' -docstring "Open grep picker in buffer's directory"
 
 declare-user-mode mirror
 
@@ -92,9 +76,22 @@ map global mirror "'" "a'<esc>i'<esc>H<a-;>"        -docstring "'surround'"
 map global mirror '`' 'a`<esc>i`<esc>H<a-;>'        -docstring '`surround`'
 map global mirror d 'Z<a-S><a-d>z<a-:>H'            -docstring 'delete'
 
-map global user <space> ':peneira-files<ret>' -docstring 'Search file'
-map global user g ':peneira-grep<ret>' -docstring 'Grep'
+map global user <space> ':pickers-file<ret>' -docstring 'Search file'
+map global user g ':pickers-grep<ret>' -docstring 'Grep'
 map global user s ':enter-user-mode -lock mirror<ret>' -docstring 'Surround'
+
+hook global WinCreate \*pickers-grep\* %{
+  map window normal <ret> ':pickers-grep-open<ret>'
+  map window normal <a-ret> "%%s<ret>)" -docstring "Select all matched grep text"
+  alias window write pickers-grep-write
+  alias window w pickers-grep-write
+}
+hook global WinCreate \*pickers-file\* %{
+  map window normal <ret> ':pickers-file-open<ret>'
+}
+hook global WinCreate \*pickers-buffer\* %{
+  map window normal <ret> ':pickers-buffer-open<ret>'
+}
 
 # git
 declare-git-mode
