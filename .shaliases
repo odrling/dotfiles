@@ -31,4 +31,5 @@ alias vi="$EDITOR"
 alias cpref="cp -r --reflink --update"
 alias a="screen -d -RR"
 alias cal="khal calendar"
+alias h2m="html2mail -d ~/mail/RSS/HTML/"
 [ -x /usr/bin/gel ] && alias gel='/usr/bin/gel'
