@@ -21,6 +21,53 @@ map global insert <a-lt> <a-semicolon><lt>
 hook global BufOpenFile .* %{ editorconfig-load }
 hook global BufNewFile .* %{ editorconfig-load }
 
+define-command -docstring \
+"find <filename>: search for file recusively under path option: %opt{path}" \
+find -params 1 %{ evaluate-commands %sh{
+    file=$1
+    eval "set -- $kak_buflist"
+    while [ $# -gt 0 ]; do            # Check if buffer with this
+        if [ "$file" = "$1" ]; then   # file already exists. Basically
+            printf "%s\n" "buffer $1" # emulating what edit command does
+            exit
+        fi
+        shift
+    done
+    if [ -e "$file" ]; then                     # Test if file exists under
+        printf "%s\n" "edit -existing %{$file}" # servers' working directory
+        exit                                    # this is last resort until
+    fi                                          # we start recursive searchimg
+
+    # if everthing  above fails - search for file under path
+    eval "set -- $kak_opt_path"
+    while [ $# -gt 0 ]; do
+        case $1 in                        # Since we want to check fewer places
+            ./) path=${kak_buffile%/*} ;; # I've swapped ./ and %/ because
+            %/) path=$PWD ;;              # %/ usually has smaller scope. So
+            *)  path=$1 ;;                # this trick is a speedi-up hack.
+        esac
+        if [ -z "${file##*/*}" ]; then # test if filename contains path
+            if [ -e "$path/$file" ]; then
+                printf "%s\n" "edit -existing %{$path/$file}"
+                exit
+            fi
+        else # build list of candidates or automatically select if only one found
+            for candidate in $(find -L $path -mount -type f -name "$file"); do
+                if [ -n "$candidate" ]; then
+                    candidates="$candidates %{$candidate} %{evaluate-commands %{edit -existing %{$candidate}}}"
+                fi
+            done
+            if [ -n "$candidates" ]; then
+                printf "%s\n" "menu -auto-single $candidates"
+                exit
+            fi
+        fi
+        shift
+    done
+    printf "%s\n" "echo -markup %{{Error}unable to find file '$file'}"
+}}
+complete-command find shell-script-candidates %{ fd . -t f }
+
 # Switch cursor color in insert mode
 
 set-face global InsertCursor default,cyan
@@ -76,9 +123,11 @@ map global mirror "'" "a'<esc>i'<esc>H<a-;>"        -docstring "'surround'"
 map global mirror '`' 'a`<esc>i`<esc>H<a-;>'        -docstring '`surround`'
 map global mirror d 'Z<a-S><a-d>z<a-:>H'            -docstring 'delete'
 
-map global user <space> ':pickers-file<ret>' -docstring 'Search file'
+map global user <space> ':find ' -docstring 'Search file'
 map global user g ':pickers-grep<ret>' -docstring 'Grep'
 map global user s ':enter-user-mode -lock mirror<ret>' -docstring 'Surround'
+map global user e ':explore-files %sh(dirname "$kak_buffile")<a-!><ret>' -docstring 'Open parent directory'
+map global user E ':explore-files .<ret>' -docstring 'Open current directory'
 
 hook global WinCreate \*pickers-grep\* %{
   map window normal <ret> ':pickers-grep-open<ret>'
