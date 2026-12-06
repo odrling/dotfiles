@@ -24,6 +24,8 @@ hook global BufNewFile .* %{ editorconfig-load }
 define-command find -docstring "find files" -params 1 %{ edit %arg{1} }
 complete-command find -menu shell-script-candidates %{ fd . -t f }
 
+map global prompt <a-.> '%sh(dirname "$kak_buffile")<a-!>/' -docstring 'write parent directory of current file'
+
 # Switch cursor color in insert mode
 
 set-face global InsertCursor default,cyan
