@@ -1,3 +1,3 @@
 #!/bin/sh
-rbw unlocked && vdirsyncer sync
+rbw unlocked && vdirsyncer sync && vdirsyncer metasync
 command -v khal > /dev/null && khal --color calendar > "${XDG_RUNTIME_DIR}/calendar"
