@@ -23,10 +23,10 @@
   _    @std  _   @std           @nbs           @0        _)
 
 (deflayer wm
-  M-1  M-2  M-3  M-4  M-5   _   M-6   M-7    M-8    M-9    M-0
-  M-q  M-w  M-e  M-r  M-t       M-y   M-u    M-i    M-o    M-p
-  M-q  lsft lsft lsft M-g       M-lft M-down M-up   M-rght @run
-  M-z  M-x  M-c  M-v  M-b   _   M-n   M-m    M-,    M-.    M-/
+  1    2    3    4    5   _     6     7      8      9      0
+  q    w    e    r    t         y     u      i      o      p
+  q    lsft lsft lsft g         lft   down   up     rght @run
+  z    x    c    v    b   _     n     m      ,      .      /
   _ @std @std   @std             @std           @std        M-ret)
 
 (deflayer mousenav
@@ -57,7 +57,7 @@
   std (layer-switch base)
   pad (layer-switch numpad)
   fun (layer-switch funpad)
-  wm  (layer-while-held wm)
+  wm  (multi (layer-while-held wm) lmet)
   ms  (layer-while-held mousenav)
   kak (layer-while-held kak)
 
